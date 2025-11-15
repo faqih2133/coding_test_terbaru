@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+	match /b/{bucket}/o {
+		function isSignedIn() {
+			return request.auth != null;
+		}
+		function isOwner(userId) {
+			return isSignedIn() && request.auth.uid == userId;
+		}
+
+		// Original uploads
+		match /users/{userId}/original/{fileName} {
+			allow read, write: if isOwner(userId);
+		}
+
+		// Generated images
+		match /users/{userId}/generated/{photoId}/{genFile} {
+			allow read, write: if isOwner(userId);
+		}
+
+		// Deny everything else
+		match /{path=**} {
+			allow read, write: if false;
+		}
+	}
+}
+
+
+
+

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+	match /databases/{database}/documents {
+		function isSignedIn() {
+			return request.auth != null;
+		}
+		function isOwner(userId) {
+			return isSignedIn() && request.auth.uid == userId;
+		}
+
+		// Users collection
+		match /users/{userId} {
+			allow read: if false; // no direct user doc reads
+			allow write: if false;
+
+			// Photos subcollection
+			match /photos/{photoId} {
+				allow create: if isOwner(userId);
+				allow read, update, delete: if isOwner(userId);
+
+				// Generated images metadata
+				match /generated/{genId} {
+					allow create: if isOwner(userId);
+					allow read, update, delete: if isOwner(userId);
+				}
+			}
+		}
+	}
+}
+
+
+
+

@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "242367027856",
+    "firebase_url": "https://trash-96690-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "trash-96690",
+    "storage_bucket": "trash-96690.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:242367027856:android:b949023b190e5ea9e1d615",
+        "android_client_info": {
+          "package_name": "com.example.insta_travel_scenes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAP1XkTqwJ4wolb6zBgs-jlS69RcWeuXjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
